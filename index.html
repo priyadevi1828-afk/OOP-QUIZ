@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OOP Quiz in Java</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+        h2 {
+            color: #333;
+        }
+        .quiz-box {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h2>OOP Quiz (Java)</h2>
+
+    <form id="quizForm">
+        <div class="quiz-box">
+            <p>1. Which OOP concept allows multiple methods with the same name but different parameters?</p>
+            <input type="radio" name="q1" value="a"> Inheritance<br>
+            <input type="radio" name="q1" value="b"> Polymorphism<br>
+            <input type="radio" name="q1" value="c"> Encapsulation<br>
+            <input type="radio" name="q1" value="d"> Abstraction<br>
+        </div>
+
+        <div class="quiz-box">
+            <p>2. Which keyword is used to inherit a class in Java?</p>
+            <input type="radio" name="q2" value="a"> implement<br>
+            <input type="radio" name="q2" value="b"> extends<br>
+            <input type="radio" name="q2" value="c"> inherits<br>
+            <input type="radio" name="q2" value="d"> super<br>
+        </div>
+
+        <div class="quiz-box">
+            <p>3. Which OOP concept focuses on data hiding?</p>
+            <input type="radio" name="q3" value="a"> Inheritance<br>
+            <input type="radio" name="q3" value="b"> Polymorphism<br>
+            <input type="radio" name="q3" value="c"> Encapsulation<br>
+            <input type="radio" name="q3" value="d"> Abstraction<br>
+        </div>
+
+        <div class="quiz-box">
+            <p>4. Which of the following is true about abstraction?</p>
+            <input type="radio" name="q4" value="a"> Achieved using interfaces and abstract classes<br>
+            <input type="radio" name="q4" value="b"> Achieved only using constructors<br>
+            <input type="radio" name="q4" value="c"> Achieved using method overloading<br>
+            <input type="radio" name="q4" value="d"> Not possible in Java<br>
+        </div>
+
+        <div class="quiz-box">
+            <p>5. Which OOP concept represents "is-a" relationship?</p>
+            <input type="radio" name="q5" value="a"> Encapsulation<br>
+            <input type="radio" name="q5" value="b"> Abstraction<br>
+            <input type="radio" name="q5" value="c"> Inheritance<br>
+            <input type="radio" name="q5" value="d"> Polymorphism<br>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">Submit</button>
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function checkAnswers() {
+            let correct = 0;
+            let answers = {
+                q1: "b",
+                q2: "b",
+                q3: "c",
+                q4: "a",
+                q5: "c"
+            };
+
+            for (let q in answers) {
+                let selected = document.querySelector(`input[name=${q}]:checked`);
+                if (selected && selected.value === answers[q]) {
+                    correct++;
+                }
+            }
+
+            document.getElementById("result").innerText = "You scored " + correct + " out of 5!";
+        }
+    </script>
+</body>
+</html>
